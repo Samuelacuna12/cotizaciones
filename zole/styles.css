@@ -86,6 +86,10 @@ h2 span { color: #6c6a64; }
 .delivery-value { max-width: 30rem; background: #232321; color: #fff; padding: 1.3rem clamp(1.2rem, 2vw, 2rem); border-radius: .65rem; }
 .delivery-value strong { display: block; color: #ff9185; font-size: clamp(2.3rem, 3.1vw, 3.4rem); line-height: 1.1; letter-spacing: -.055em; font-weight: 600; margin: .25rem 0 .45rem; }
 .delivery-value p { color: #eeece8; }
+.delivery-learning { margin: 0 0 1.5rem; max-width: 58rem; color: var(--grey); text-wrap: pretty; }
+.delivery-learning strong { color: var(--ink); }
+.practice-link { margin-top: .9rem; color: var(--grey); font-size: .9rem; }
+.practice-link a { font-weight: 700; color: #852b23; text-decoration: underline; text-underline-offset: .2rem; }
 .delivery-groups { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(1.75rem,3.8vw,3.5rem) clamp(2.5rem,6vw,6rem); }
 .delivery-groups article { padding-top: 1rem; border-top: 1px solid #b6b1a9; }
 .delivery-groups h3 { font-size: clamp(1.45rem,2vw,2.1rem); letter-spacing: -.045em; line-height: 1.16; font-weight: 650; margin: 0 0 1rem; }
