@@ -13,7 +13,8 @@ function updatePrice() {
     note.textContent = 'Completa los valores con números válidos. El precio debe ser positivo y la comisión más el margen deben sumar menos del 100 %.';
     return;
   }
-  const base = value('product') + value('pack') + value('shipping') + value('loss');
+  const teamFee = Number(costForm.dataset.tarifaVenta || 0);
+  const base = value('product') + value('pack') + value('shipping') + value('loss') + teamFee;
   const price = value('price');
   const acquisition = value('cpa');
   const minimum = Math.ceil((base + acquisition) / remaining);
