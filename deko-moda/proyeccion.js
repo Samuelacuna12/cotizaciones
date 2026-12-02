@@ -28,7 +28,7 @@
       const revenue = orders*v.ticket;
       const advertising = added*v.pagos/100*v.cpa;
       const variable = added*(v.pares*v.costo+v.otros);
-      const commission = 4000*(added*v.equipo/100+v.base*v.equipoBase/100);
+      const commission = 4000*(added*v.equipo/100+v.base*v.equipoBase/100+v.otrosCierres);
       const units = Math.ceil(orders*v.pares*100/v.efectivos);
       const monthResult = added*v.ticket-variable-advertising-commission-v.fijos-(m===0 ? program : 0);
       total+=revenue; extra+=added*v.ticket; ads+=advertising; result+=monthResult; dispatched+=units; costs+=variable; fees+=commission;
@@ -42,7 +42,7 @@
     }
     [total,extra,ads,result].forEach((value,i)=>el('out-'+metrics[i]).textContent=pesos(value));
     const perOrder=v.ticket-v.pares*v.costo-v.otros-v.pagos/100*v.cpa-v.equipo/100*4000;
-    const fixedNew=program+6*(v.fijos+v.base*v.equipoBase/100*4000);
+    const fixedNew=program+6*(v.fijos+(v.base*v.equipoBase/100+v.otrosCierres)*4000);
     const threshold=perOrder>0?' Con este margen, el punto de equilibrio exige '+number.format(Math.ceil(fixedNew/perOrder))+' pedidos adicionales cobrados en los seis meses.':' Con estos costos, cada pedido adicional deja una contribución nula o negativa.';
     const recovery=breakEven ? 'El acumulado recupera la inversión en el mes '+breakEven+'.' : 'Con estos supuestos, el acumulado sigue por debajo del punto de recuperación al mes seis.';
     el('net-explain').textContent='De la facturación adicional salen '+pesos(costs)+' de producto y operación variable, '+pesos(ads)+' de pauta, '+pesos(fees)+' de comisión, '+pesos(6*v.fijos)+' de gastos nuevos y '+pesos(program)+' del programa. '+recovery+threshold;

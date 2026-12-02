@@ -148,3 +148,10 @@ h2{font-size:clamp(2.2rem,3.8vw,3.9rem);line-height:1.12}.chapter h2{font-size:c
 @media(min-width:581px) and (max-width:820px){
   .hero-tags a:nth-child(n+2){display:none}.hero-aside{top:8%;gap:.3rem}.number-card>span:not(.stat-arrow){margin-bottom:.46rem}
 }
+
+/* Keep the light price card legible independently of the surrounding dark section. */
+.price-band .price-card{background:#fff;color:#24201d}
+.price-band .price-card p,.price-band .price-card p strong{color:#302b27}
+.price-band .price-card p.note{color:#514b45}
+.services article>.under,.outcome-grid article>.under{margin-top:.75rem}
+#experiencia h2{max-width:25ch}
