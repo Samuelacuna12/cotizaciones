@@ -64,6 +64,12 @@
     el('out-fecha').textContent=reorder===-1 ? 'Con el stock indicado, la primera orden de reposición queda fuera de los seis meses simulados.' : (reorder===0 ? 'Con tu stock actual, pide reposición al iniciar.' : 'Con tu stock actual y sin entradas confirmadas, programa la primera orden hacia el día '+(reorder+1)+' del plan.')+' Al inicio, el umbral de reposición es de '+number.format(startMin)+' pares.';
     el('out-compra').textContent='Para cubrir el primer mes y '+v.colchon+' días de seguridad, además de tus '+number.format(v.stock)+' pares vendibles, faltarían '+number.format(month1Need)+' pares. A tu costo por par, esa compra requeriría '+pesos(month1Need*v.costo)+'. Reparte esas unidades con la rotación real por talla.';
   }
+  form.addEventListener('click',event=>{
+    const button=event.target.closest('button[data-multiple]');
+    if (!button || !el('base').checkValidity()) return;
+    el('meta').value=el('base').valueAsNumber*Number(button.dataset.multiple);
+    recalculate();
+  });
   form.addEventListener('input',recalculate);
   form.addEventListener('reset',()=>setTimeout(recalculate,0));
   form.addEventListener('submit',e=>e.preventDefault());
