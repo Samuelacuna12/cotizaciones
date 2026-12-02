@@ -45,7 +45,7 @@
     const fixedNew=program+6*(v.fijos+(v.base*v.equipoBase/100+v.otrosCierres)*4000);
     const threshold=perOrder>0?' Con este margen, el punto de equilibrio exige '+number.format(Math.ceil(fixedNew/perOrder))+' pedidos adicionales cobrados en los seis meses.':' Con estos costos, cada pedido adicional deja una contribución nula o negativa.';
     const recovery=breakEven ? 'El acumulado recupera la inversión en el mes '+breakEven+'.' : 'Con estos supuestos, el acumulado sigue por debajo del punto de recuperación al mes seis.';
-    el('net-explain').textContent='De la facturación adicional salen '+pesos(costs)+' de producto y operación variable, '+pesos(ads)+' de pauta, '+pesos(fees)+' de comisión, '+pesos(6*v.fijos)+' de gastos nuevos y '+pesos(program)+' del programa. '+recovery+threshold;
+    el('net-explain').textContent='De la facturación adicional salen '+pesos(costs)+' de producto y operación variable, '+pesos(ads)+' de pauta, '+pesos(fees)+' de tarifa por ventas del sistema, '+pesos(6*v.fijos)+' de gastos nuevos y '+pesos(program)+' del programa. '+recovery+threshold;
     // Project each 30-day month at its own rate, then hold the month-six pace.
     function cumulative(day) {
       let sum=0;
