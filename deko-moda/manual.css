@@ -1,0 +1,66 @@
+/* Reading layout for the DEKO field guide. */
+.hour-grid,.chapter-index{display:grid;gap:1.65rem;margin-top:2rem}
+.hour-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hour-grid article,.chapter-index a{border-top:1px solid var(--line);padding-top:1rem}
+.hour-grid h3,.workfile h3{margin-bottom:.55rem}
+.hour-grid .kicker{margin-bottom:.55rem}
+.hour-grid article>p:last-child,.workfile p,.chapter header>p:last-child{color:var(--muted)}
+.workfile{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1.7rem;margin-top:2.25rem;background:var(--tint);padding:clamp(1.3rem,3vw,2.25rem);border-left:3px solid var(--accent)}
+.workfile p{max-width:74ch}
+.chapter-index{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.5rem}
+.chapter-index a{padding:.85rem 0;display:flex;align-items:baseline;gap:1rem;color:var(--ink)}
+.chapter-index a:hover b,.chapter-index a:focus-visible b{text-decoration:underline;text-underline-offset:.2em}
+.chapter-index small{font-size:.82rem;color:var(--accent);min-width:6rem}
+.chapter-index b{line-height:1.45}
+.chapter{display:grid;grid-template-columns:minmax(0,.73fr) minmax(0,1.4fr);align-items:start;gap:clamp(2.5rem,5vw,6rem);padding-block:clamp(3.2rem,5.7vw,6rem);border-bottom:1px solid var(--line)}
+.chapter header{position:sticky;top:1.5rem}
+.chapter h2{font-size:clamp(2.2rem,3.5vw,3.7rem)}
+.chapter header>p:last-child{margin-top:1.2rem}
+.lesson{min-width:0;max-width:79ch}
+.lesson h3{margin:1.8rem 0 .6rem;font-size:1.25rem;line-height:1.35}
+.lesson h3:first-child{margin-top:0}
+.lesson p,.lesson li,.lesson dd{line-height:1.73}
+.lesson p+p,.lesson p+ul,.lesson p+ol,.lesson ul+p,.lesson ol+p{margin-top:.9rem}
+.lesson ul,.lesson ol{padding-left:1.5rem}
+.lesson li{padding-left:.2rem}
+.lesson li+li{margin-top:.66rem}
+.lesson li::marker{color:var(--accent);font-weight:600}
+.lesson h4{font-size:1rem;line-height:1.45;margin:0 0 .5rem}
+.sample,.shoot,.deliver,.chatlog{margin:1rem 0;background:var(--tint);padding:1.05rem 1.2rem;border-left:2px solid var(--accent)}
+.shoot+.shoot{margin-top:.7rem}
+.deliver{background:#eee8df}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;margin:1rem 0}
+.comparison article{border-top:2px solid var(--line);padding-top:.75rem}
+.comparison .under{margin-top:.6rem}
+.table-box{overflow-x:auto;margin:1rem 0 1.15rem}
+.table-box table{border-collapse:collapse;width:100%;font-size:.94rem;line-height:1.55}
+.table-box th,.table-box td{text-align:left;vertical-align:top;padding:.7rem .66rem;border-bottom:1px solid var(--line)}
+.table-box th{font-weight:600}
+.table-box thead{background:var(--tint)}
+.lesson .calc{margin:1.2rem 0}
+.choices{margin:.6rem 0}
+.choices dt{font-weight:600;margin-top:1.15rem}
+.choices dd{margin:.3rem 0 0}
+.chatlog p{padding:.6rem 0;border-bottom:1px solid var(--line);margin:0}
+.chatlog p:last-child{border:0}
+.chatlog b{display:block;color:var(--accent);font-size:.84rem}
+.ref{font-size:.85rem}
+.ref a{text-decoration:underline;text-underline-offset:.15em}
+.chapter+.cta{margin-top:3rem}
+@media(max-width:840px){.chapter{grid-template-columns:1fr;gap:1.5rem}.chapter header{position:static}.chapter h2{max-width:24ch}.chapter header>p:last-child{max-width:70ch}.lesson{max-width:100%}.chapter-index a{display:block}.chapter-index small{display:block}}
+@media(max-width:650px){.hour-grid,.comparison,.workfile{grid-template-columns:1fr}.hour-grid{gap:1rem}.chapter-index{grid-template-columns:1fr;gap:0}.chapter-index a{display:grid;grid-template-columns:5.5rem 1fr;gap:.65rem}.chapter-index small{min-width:0}.chapter{padding-block:2.7rem}.workfile .btn{justify-self:start}.table-box table{font-size:.87rem}.table-box td,.table-box th{padding:.55rem .35rem;overflow-wrap:break-word}.lesson p,.lesson li,.lesson dd{line-height:1.65}}
+@media print{.mast,.jump,.actions,.cta,.sources{display:none}.bound{width:100%;max-width:none}.hero,.chapter,.spread,.workfile{display:block}.hero figure{display:none}.chapter header{position:static}.chapter{padding:1.2rem 0}.chapter h2{font-size:1.8rem}.chapter .lesson{max-width:none}.lesson h3,.lesson h4,.chapter h2{break-after:avoid}.table-box{overflow:visible}.table-box tr{break-inside:avoid}}
+.photo-field{height:auto;aspect-ratio:1.18;background:#eee7df}
+.photo-field img{display:block;mix-blend-mode:normal;transform:none;object-fit:cover;object-position:50% 83%}
+.product-shot figcaption{position:static;padding:.6rem 1rem;background:#efe8df}
+.inline-product{margin-top:1.4rem;max-width:22rem}
+.inline-product img{display:block;width:100%;height:auto;aspect-ratio:1.5;object-fit:cover;object-position:50% 60%;border:1px solid var(--line)}
+.inline-product figcaption{font-size:.8rem;line-height:1.6;color:var(--muted);margin-top:.55rem}
+.lesson code{overflow-wrap:anywhere;font-size:.86em}
+.lesson blockquote{margin-inline:0;line-height:1.75}
+.workshops{display:flex;flex-wrap:wrap;gap:.55rem .75rem;margin-top:1rem}
+.workshops a{display:inline-block;border:1px solid #bbb0a7;padding:.4rem .75rem;border-radius:3px;font-size:.85rem;background:var(--paper)}
+.workshops a:hover,.workshops a:focus-visible{border-color:var(--accent);color:var(--accent)}
+.manual-index-title{margin-top:2rem}
+.chapter .back{display:inline-block;font-size:.8rem;margin-top:1.4rem;text-decoration:underline;color:var(--muted)}
+@media(max-width:700px){.photo-field{height:auto;aspect-ratio:1.35}.photo-field img{object-fit:cover;transform:none}.inline-product{max-width:18rem}}
