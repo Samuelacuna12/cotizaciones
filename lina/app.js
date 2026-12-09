@@ -27,7 +27,6 @@
     if (h !== 'agencia') requestAnimationFrame(() => document.getElementById(h).scrollIntoView());
   }
 
-  const cop = n => '$' + Math.round(n).toLocaleString('es-CO') + ' COP';
   const usd = n => 'USD ' + Math.round(n).toLocaleString('es-CO');
   const num = (f, k) => Math.max(0, parseFloat(f.elements[k].value) || 0);
 
@@ -40,8 +39,8 @@
     const mes = v * num(fu, 'comVenta') + a * num(fu, 'comArriendo');
     document.getElementById('o-contactos').textContent = contactos.toLocaleString('es-CO');
     document.getElementById('o-visitas').textContent = visitas.toLocaleString('es-CO');
-    document.getElementById('o-mes').textContent = cop(mes);
-    document.getElementById('o-seis').textContent = cop(mes * 6);
+    document.getElementById('o-mes').textContent = usd(mes);
+    document.getElementById('o-seis').textContent = usd(mes * 6);
   };
   fu.addEventListener('input', funnel); funnel();
 
